@@ -1,0 +1,338 @@
+/* =========================================================
+   ALIGANJ GREENS — DESIGN SYSTEM & GLOBAL TOKENS
+   Palette: Deep Botanical Emerald, Burnished Champagne Gold,
+            Warm Architectural Alabaster & Limestone
+   ========================================================= */
+
+:root {
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Brand Colors */
+  --emerald-950: #091811;
+  --emerald-900: #0f251b;
+  --emerald-850: #132d21;
+  --emerald-800: #193a2b;
+  --emerald-700: #234e3a;
+  --emerald-600: #2f644b;
+  --emerald-100: #e5eee9;
+
+  --gold-600: #9f732e;
+  --gold-500: #bd9045;
+  --gold-400: #d1a962;
+  --gold-300: #e3c68f;
+  --gold-200: #f0dfb8;
+  --gold-100: #f8f1e2;
+
+  /* Neutrals */
+  --alabaster: #faf8f3;
+  --limestone: #f1ede3;
+  --surface: #ffffff;
+  --ink-900: #16261f;
+  --ink-700: #33443c;
+  --ink-500: #5b6961;
+  --ink-400: #7f8b84;
+  --border-light: #e5dfd1;
+  --border-subtle: rgba(22, 38, 31, 0.08);
+  --border-gold: rgba(209, 169, 98, 0.35);
+
+  /* Semantic */
+  --success-bg: #edf7f1;
+  --success-ink: #166534;
+  --error-bg: #fef2f2;
+  --error-ink: #b91c1c;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #dfbe82 0%, #c4974b 52%, #a87b33 100%);
+  --gradient-gold-hover: linear-gradient(135deg, #e7cca0 0%, #cfa458 50%, #b5873a 100%);
+  --gradient-emerald: linear-gradient(145deg, #163326 0%, #0d2017 100%);
+
+  /* Elevation */
+  --shadow-xs: 0 2px 8px rgba(15, 37, 27, 0.04);
+  --shadow-sm: 0 8px 24px rgba(15, 37, 27, 0.06);
+  --shadow-md: 0 18px 44px rgba(15, 37, 27, 0.09);
+  --shadow-lg: 0 28px 70px rgba(9, 24, 17, 0.16);
+  --shadow-gold: 0 12px 30px rgba(189, 144, 69, 0.28);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --nav-height: 84px;
+  --section-pad-y: clamp(4.75rem, 8vw, 7.5rem);
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 380ms;
+  --duration-slow: 680ms;
+
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background: var(--alabaster);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  background: var(--alabaster);
+  color: var(--ink-900);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+body.modal-open,
+body.drawer-open {
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(209, 169, 98, 0.28);
+  color: var(--emerald-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+/* Container Utility */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Shared Eyebrow Tag */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.section-eyebrow--light {
+  color: var(--gold-300);
+}
+
+.section-eyebrow--light::before {
+  background: var(--gold-300);
+}
+
+.section-eyebrow--centered::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold-500);
+  flex-shrink: 0;
+}
+
+/* Shared Buttons */
+.primary-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.98rem 1.85rem;
+  min-height: 52px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-gold);
+  color: var(--emerald-950);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-gold);
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-luxury),
+              box-shadow var(--duration-fast) var(--ease-luxury),
+              filter var(--duration-fast) var(--ease-luxury);
+}
+
+.primary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms var(--ease-luxury);
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(189, 144, 69, 0.36);
+  filter: brightness(1.03);
+}
+
+.primary-btn:hover:not(:disabled)::before {
+  transform: translateX(110%);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-btn svg {
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.primary-btn:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.7rem;
+  min-height: 52px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  transition: background var(--duration-fast) var(--ease-luxury),
+              border-color var(--duration-fast) var(--ease-luxury),
+              transform var(--duration-fast) var(--ease-luxury);
+}
+
+.ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(227, 198, 143, 0.65);
+  transform: translateY(-2px);
+}
+
+.ghost-btn svg {
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.ghost-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Scroll Reveal Motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--duration-slow) var(--ease-luxury),
+              transform var(--duration-slow) var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
